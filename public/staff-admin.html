@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff accounts | MutiaraConnect staff</title>
+  <meta name="description" content="Manage staff accounts and review sign-in activity.">
+  <meta name="theme-color" content="#14305a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="staff-admin" data-area="staff" data-auth="required">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Shared header and navigation are rendered by js/app.js (one template for every page) -->
+  <header id="site-header"></header>
+
+  <main id="main" class="page" tabindex="-1">
+    <noscript><div class="wrap"><p class="note note-amber">MutiaraConnect needs JavaScript turned on to load closures, schedules and feedback.</p></div></noscript>
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Staff accounts</h1>
+        <p>Add staff, choose their role, and turn off accounts that should no longer sign in. Administrators cannot open feedback cases, so residents&rsquo; personal details stay with the communication team.</p>
+      </div>
+
+      <section class="panel" aria-labelledby="staff-title">
+        <h2 id="staff-title">Accounts</h2>
+        <div class="table-wrap">
+          <table class="table table-stack" id="staff-table">
+            <caption class="visually-hidden">Staff accounts</caption>
+            <thead>
+              <tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Last sign-in</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Action</span></th></tr>
+            </thead>
+            <tbody><tr><td colspan="5" class="loading">Loading accounts&hellip;</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="admin-grid">
+        <section class="panel" aria-labelledby="add-title">
+          <h2 id="add-title">Add a staff account</h2>
+          <form id="staff-form" novalidate>
+            <div class="error-summary" tabindex="-1" role="alert" hidden></div>
+            <div class="field" data-field="name">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" maxlength="100" autocomplete="off">
+            </div>
+            <div class="field" data-field="email">
+              <label for="email">Staff email</label>
+              <input type="email" id="email" name="email" maxlength="150" autocomplete="off">
+            </div>
+            <div class="field" data-field="role">
+              <label for="role">Role</label>
+              <select id="role" name="role">
+                <option value="">Choose a role</option>
+                <option value="CommunicationOfficer">Communication Officer</option>
+                <option value="SiteSupervisor">Site Supervisor</option>
+                <option value="Admin">Administrator</option>
+              </select>
+            </div>
+            <div class="field" data-field="workZone" id="zone-field" hidden>
+              <label for="workZone">Work zone</label>
+              <select id="workZone" name="workZone"><option value="">Choose a work zone</option></select>
+            </div>
+            <div class="field" data-field="password">
+              <label for="password">Temporary password</label>
+              <span class="hint" id="password-hint">At least 10 characters, with letters and numbers. Give it to the staff member in person.</span>
+              <input type="password" id="password" name="password" maxlength="72" autocomplete="new-password" aria-describedby="password-hint">
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn" id="add-btn">Add account</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="side-stack">
+          <section class="panel" aria-labelledby="roles-title">
+            <h2 id="roles-title">What each role can do</h2>
+            <dl class="facts role-facts">
+              <dt><span class="role-pill">Communication Officer</span></dt>
+              <dd>Sees every feedback case with contact details, updates the status, assigns a site supervisor, replies to the public and publishes notices.</dd>
+              <dt><span class="role-pill is-supervisor">Site Supervisor</span></dt>
+              <dd>Sees only the cases assigned to them, without contact details, and reports the site work as complete.</dd>
+              <dt><span class="role-pill is-admin">Administrator</span></dt>
+              <dd>Manages staff accounts and reviews sign-in activity. Cannot open feedback cases.</dd>
+            </dl>
+          </section>
+
+          <section class="panel" aria-labelledby="demo-title" id="demo-panel" hidden>
+            <h2 id="demo-title">Demo data</h2>
+            <p>Deletes every case, notice and account change, then loads the original sample data. The next feedback becomes MC-2026-0153 again. Use it before a demonstration only.</p>
+            <button type="button" class="btn btn-secondary" id="reset-btn">Reset demo data</button>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="activity-title">
+        <h2 id="activity-title">Sign-in activity</h2>
+        <p class="muted">The latest sign-ins, failed attempts and sign-outs. Repeated failures for one account can mean someone is guessing its password.</p>
+        <div class="table-wrap">
+          <table class="table table-stack" id="activity-table">
+            <caption class="visually-hidden">Sign-in activity</caption>
+            <thead>
+              <tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Email</th><th scope="col">IP address</th></tr>
+            </thead>
+            <tbody><tr><td colspan="4" class="loading">Loading activity&hellip;</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pages/staff-admin.js"></script>
+</body>
+</html>

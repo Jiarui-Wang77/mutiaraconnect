@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | MutiaraConnect</title>
+  <meta name="description" content="Road closures, construction schedules and feedback for the Penang LRT Mutiara Line works.">
+  <meta name="theme-color" content="#14305a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Shared header and navigation are rendered by js/app.js (one template for every page) -->
+  <header id="site-header"></header>
+
+  <main id="main" class="page" tabindex="-1">
+    <noscript><div class="wrap"><p class="note note-amber">MutiaraConnect needs JavaScript turned on to load closures, schedules and feedback.</p></div></noscript>
+    <div class="wrap">
+      <section class="hero" aria-labelledby="home-title">
+        <div>
+          <h1 id="home-title">Mutiara Line works near you</h1>
+          <p>Check road closures and working hours before you head out, and tell the project team when the construction affects you.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-amber" href="feedback.html">Submit feedback</a>
+          <a class="btn btn-secondary" href="track.html">Track feedback</a>
+        </div>
+      </section>
+
+      <section class="panel line-panel" aria-labelledby="line-title">
+        <div class="line-head">
+          <h2 id="line-title">Along the line today</h2>
+          <ul class="legend">
+            <li><span class="legend-dot is-active" aria-hidden="true"></span>Road closure in effect</li>
+            <li><span class="legend-dot" aria-hidden="true"></span>No closure today</li>
+          </ul>
+        </div>
+        <ol class="line" id="line" aria-label="Work zones from Komtar to Bayan Lepas">
+          <li class="loading">Loading the work zones&hellip;</li>
+        </ol>
+      </section>
+
+      <div class="two-col">
+        <section class="panel" aria-labelledby="news-title">
+          <div class="section-title"><h2 id="news-title">Latest announcements</h2></div>
+          <ul class="notice-list" id="notice-list"><li class="loading">Loading announcements&hellip;</li></ul>
+          <p><button type="button" class="btn btn-secondary" id="show-all" hidden>Show all notices</button></p>
+        </section>
+
+        <aside class="panel" aria-labelledby="week-title">
+          <div class="section-title"><h2 id="week-title">Road closures this week</h2></div>
+          <ul class="compact-list" id="week-closures"><li class="loading">Loading closures&hellip;</li></ul>
+          <div class="quick-actions">
+            <a class="btn btn-secondary" href="closures.html">Open the closure map</a>
+            <a class="btn btn-secondary" href="schedule.html">See the construction schedule</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

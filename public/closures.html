@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Road closures and diversions | MutiaraConnect</title>
+  <meta name="description" content="Current and upcoming road closures, vehicle detours and pedestrian diversions along the Mutiara Line.">
+  <meta name="theme-color" content="#14305a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="closures">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Shared header and navigation are rendered by js/app.js (one template for every page) -->
+  <header id="site-header"></header>
+
+  <main id="main" class="page" tabindex="-1">
+    <noscript><div class="wrap"><p class="note note-amber">MutiaraConnect needs JavaScript turned on to load closures, schedules and feedback.</p></div></noscript>
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Road closures and diversions</h1>
+        <p>Current and upcoming closures along the Mutiara Line, with the detour for drivers or the diverted route for pedestrians.</p>
+      </div>
+
+      <form class="filters" id="filters" aria-label="Filter closures">
+        <div class="field">
+          <span class="label" id="when-label">When</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="when-label">
+            <input type="radio" name="when" id="when-all" value="all" checked><label for="when-all">All</label>
+            <input type="radio" name="when" id="when-current" value="current"><label for="when-current">In effect now</label>
+            <input type="radio" name="when" id="when-upcoming" value="upcoming"><label for="when-upcoming">Upcoming</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-type">Type</label>
+          <select id="f-type" name="type">
+            <option value="">Vehicles and pedestrians</option>
+            <option value="vehicle">Vehicle detours</option>
+            <option value="pedestrian">Pedestrian diversions</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-area">Area</label>
+          <select id="f-area" name="area"><option value="">All areas</option></select>
+        </div>
+      </form>
+
+      <div class="closures-layout">
+        <div class="map-wrap">
+          <div id="map" class="map" role="region" aria-label="Map of road closures"></div>
+          <ul class="map-legend">
+            <li><span class="swatch swatch-vehicle" aria-hidden="true"></span>Vehicle detour</li>
+            <li><span class="swatch swatch-ped" aria-hidden="true"></span>Pedestrian diversion</li>
+          </ul>
+        </div>
+        <div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+          <ul class="closure-list" id="closure-list"><li class="loading">Loading closures&hellip;</li></ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pages/closures.js"></script>
+</body>
+</html>

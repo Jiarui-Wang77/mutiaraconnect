@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track feedback | MutiaraConnect</title>
+  <meta name="description" content="Check the status of your feedback and read replies from the project team.">
+  <meta name="theme-color" content="#14305a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="track">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Shared header and navigation are rendered by js/app.js (one template for every page) -->
+  <header id="site-header"></header>
+
+  <main id="main" class="page" tabindex="-1">
+    <noscript><div class="wrap"><p class="note note-amber">MutiaraConnect needs JavaScript turned on to load closures, schedules and feedback.</p></div></noscript>
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Track feedback</h1>
+        <p>Enter the reference number you received after submitting feedback to see its status and any reply from the project team.</p>
+      </div>
+
+      <form id="track-form" class="panel" novalidate>
+        <div class="field" data-field="referenceNo">
+          <label for="referenceNo">Reference number</label>
+          <span class="hint" id="ref-hint">For example MC-2026-0153</span>
+          <div class="inline-form">
+            <input type="text" id="referenceNo" name="referenceNo" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="20" aria-describedby="ref-hint">
+            <button type="submit" class="btn" id="search-btn">Search</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="track-result" class="track-result" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pages/track.js"></script>
+</body>
+</html>

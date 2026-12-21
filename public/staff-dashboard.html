@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff dashboard | MutiaraConnect</title>
+  <meta name="description" content="All feedback cases for the communication team.">
+  <meta name="theme-color" content="#14305a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="staff-dashboard" data-area="staff" data-auth="required">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Shared header and navigation are rendered by js/app.js (one template for every page) -->
+  <header id="site-header"></header>
+
+  <main id="main" class="page" tabindex="-1">
+    <noscript><div class="wrap"><p class="note note-amber">MutiaraConnect needs JavaScript turned on to load closures, schedules and feedback.</p></div></noscript>
+    <div class="wrap">
+      <div class="page-head-row">
+        <div>
+          <h1 id="dash-title">Feedback cases</h1>
+          <p class="muted" id="dash-intro">Every case from the public, newest first. Open a case to review it and update its status.</p>
+        </div>
+        <a class="btn btn-amber" href="staff-publish.html" id="publish-link" hidden>Publish notice</a>
+      </div>
+
+      <div role="group" aria-label="Filter by status"><ul class="status-tabs" id="status-tabs"></ul></div>
+
+      <form class="filters" id="filters" aria-label="Filter cases" role="search">
+        <div class="field">
+          <label for="f-category">Category</label>
+          <select id="f-category" name="category"><option value="">All categories</option></select>
+        </div>
+        <div class="field">
+          <label for="f-q">Search</label>
+          <input type="search" id="f-q" name="q" placeholder="Reference, location or name">
+        </div>
+      </form>
+
+      <div class="panel">
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="table table-stack table-clickable" id="case-table">
+            <caption class="visually-hidden">Feedback cases</caption>
+            <thead>
+              <tr><th scope="col">Reference</th><th scope="col">Category</th><th scope="col">Location</th><th scope="col">Submitted</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody><tr><td colspan="5" class="loading">Loading cases&hellip;</td></tr></tbody>
+          </table>
+        </div>
+        <div class="empty" id="empty" hidden>
+          <p>No cases match these filters.</p>
+          <button type="button" class="btn btn-secondary btn-small" id="clear-filters">Clear filters</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pages/staff-dashboard.js"></script>
+</body>
+</html>

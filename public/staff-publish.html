@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publish a notice | MutiaraConnect</title>
+  <meta name="description" content="Publish an announcement or road closure notice.">
+  <meta name="theme-color" content="#14305a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="staff-publish" data-area="staff" data-auth="required">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Shared header and navigation are rendered by js/app.js (one template for every page) -->
+  <header id="site-header"></header>
+
+  <main id="main" class="page" tabindex="-1">
+    <noscript><div class="wrap"><p class="note note-amber">MutiaraConnect needs JavaScript turned on to load closures, schedules and feedback.</p></div></noscript>
+    <div class="wrap">
+      <a class="back-link" href="staff-dashboard.html">Dashboard</a>
+      <div class="page-head">
+        <h1>Publish a notice</h1>
+        <p>Published notices appear at the top of the public home page straight away. Road closures also appear on the closure map.</p>
+      </div>
+
+      <div id="publish-done" hidden></div>
+
+      <form id="publish-form" class="panel" novalidate>
+        <div class="error-summary" tabindex="-1" role="alert" hidden></div>
+
+        <fieldset class="field" data-field="type">
+          <legend>Type of notice</legend>
+          <label class="choice" for="type-announcement">
+            <input type="radio" name="type" id="type-announcement" value="Announcement" checked>
+            <span><strong>Announcement</strong><span class="hint">News, briefings or changes to working hours</span></span>
+          </label>
+          <label class="choice" for="type-closure">
+            <input type="radio" name="type" id="type-closure" value="RoadClosure">
+            <span><strong>Road closure</strong><span class="hint">A closed road, lane or walkway with a detour</span></span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Notice details</legend>
+          <div class="field" data-field="title">
+            <label for="title">Title</label>
+            <span class="hint" id="title-hint">Say what is happening and where, for example Night lane closures on Jalan Sultan Azlan Shah.</span>
+            <input type="text" id="title" name="title" maxlength="120" aria-describedby="title-hint">
+          </div>
+          <div class="field" data-field="area">
+            <label for="area">Affected area</label>
+            <select id="area" name="area"></select>
+          </div>
+          <div class="field-row">
+            <div class="field" data-field="startDate">
+              <label for="startDate">Start date</label>
+              <input type="date" id="startDate" name="startDate">
+            </div>
+            <div class="field" data-field="endDate">
+              <label for="endDate">End date</label>
+              <input type="date" id="endDate" name="endDate">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset id="announcement-fields">
+          <legend>Announcement</legend>
+          <div class="field" data-field="details">
+            <label for="details">Details</label>
+            <span class="hint" id="details-hint">Leave an empty line between paragraphs.</span>
+            <textarea id="details" name="details" maxlength="2000" aria-describedby="details-hint"></textarea>
+          </div>
+          <div class="field" data-field="contactInfo">
+            <label for="contactInfo">Contact information</label>
+            <span class="hint" id="contact-hint">Office, phone number or email the public can use.</span>
+            <input type="text" id="contactInfo" name="contactInfo" maxlength="200" aria-describedby="contact-hint">
+          </div>
+        </fieldset>
+
+        <fieldset id="closure-fields" hidden>
+          <legend>Road closure</legend>
+          <div class="field" data-field="roadName">
+            <label for="roadName">Road or walkway</label>
+            <input type="text" id="roadName" name="roadName" maxlength="120">
+          </div>
+          <div class="field" data-field="closingHours">
+            <label for="closingHours">Closing hours</label>
+            <span class="hint" id="hours-hint">For example 11:00 pm to 5:00 am, or 24 hours.</span>
+            <input type="text" id="closingHours" name="closingHours" maxlength="80" aria-describedby="hours-hint">
+          </div>
+          <fieldset class="field" data-field="isPedestrianRoute">
+            <legend class="label">Who is diverted?</legend>
+            <label class="choice" for="route-vehicle">
+              <input type="radio" name="isPedestrianRoute" id="route-vehicle" value="false" checked>
+              <span><strong>Vehicles</strong><span class="hint">Shown as a vehicle detour</span></span>
+            </label>
+            <label class="choice" for="route-ped">
+              <input type="radio" name="isPedestrianRoute" id="route-ped" value="true">
+              <span><strong>Pedestrians</strong><span class="hint">Shown as a pedestrian diversion</span></span>
+            </label>
+          </fieldset>
+          <div class="field" data-field="detourRoute">
+            <label for="detourRoute">Detour or diverted route</label>
+            <textarea id="detourRoute" name="detourRoute" maxlength="1000"></textarea>
+          </div>
+          <div class="field" data-field="latitude">
+            <span class="label" id="pin-label">Location on the map</span>
+            <span class="hint" id="pin-hint">Click the map to place the closure. You can drag the pin to adjust it.</span>
+            <div id="pick-map" class="map map-small" role="region" aria-labelledby="pin-label" aria-describedby="pin-hint"></div>
+            <div class="coord-row">
+              <div class="field">
+                <label for="latitude">Latitude</label>
+                <input type="number" id="latitude" name="latitude" step="0.0001" min="5.1" max="5.6" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label for="longitude">Longitude</label>
+                <input type="number" id="longitude" name="longitude" step="0.0001" min="100.1" max="100.6" inputmode="decimal">
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-amber" id="publish-btn">Publish notice</button>
+          <a class="btn btn-secondary" href="staff-dashboard.html">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pages/staff-publish.js"></script>
+</body>
+</html>

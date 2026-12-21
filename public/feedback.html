@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit feedback | MutiaraConnect</title>
+  <meta name="description" content="Report a problem caused by the Mutiara Line works and get a reference number to track it.">
+  <meta name="theme-color" content="#14305a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="feedback">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Shared header and navigation are rendered by js/app.js (one template for every page) -->
+  <header id="site-header"></header>
+
+  <main id="main" class="page" tabindex="-1">
+    <noscript><div class="wrap"><p class="note note-amber">MutiaraConnect needs JavaScript turned on to load closures, schedules and feedback.</p></div></noscript>
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Submit feedback</h1>
+        <p>Tell the project team about a problem caused by the works. You will get a reference number to follow its progress.</p>
+      </div>
+
+      <div class="form-layout">
+        <form id="feedback-form" class="panel" novalidate>
+          <div class="error-summary" tabindex="-1" role="alert" hidden></div>
+
+          <fieldset>
+            <legend>About the problem</legend>
+
+            <div class="field" data-field="category">
+              <label for="category">Category</label>
+              <select id="category" name="category">
+                <option value="">Choose a category</option>
+              </select>
+            </div>
+
+            <div class="field" data-field="location">
+              <label for="location">Location</label>
+              <span class="hint" id="location-hint">Road name, landmark or work zone, for example Jalan Magazine shophouses.</span>
+              <input type="text" id="location" name="location" list="location-options" maxlength="150" autocomplete="off" aria-describedby="location-hint">
+              <datalist id="location-options"></datalist>
+            </div>
+
+            <div class="field" data-field="description">
+              <label for="description">Description</label>
+              <span class="hint" id="description-hint">What happened, when it started and how it affects you.</span>
+              <textarea id="description" name="description" maxlength="1000" aria-describedby="description-hint description-count"></textarea>
+              <span class="char-count" id="description-count" data-error-anchor>0 of 1,000 characters</span>
+            </div>
+
+            <div class="field" data-field="photo">
+              <label for="photo">Attach a photo <span class="optional">(optional)</span></label>
+              <span class="hint" id="photo-hint">A photo helps the team see the problem. JPG, PNG or WebP, up to 5 MB.</span>
+              <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint">
+              <div class="photo-preview" id="photo-preview" hidden>
+                <img id="photo-preview-img" src="data:," alt="Preview of the photo you attached">
+                <button type="button" class="btn-link" id="photo-remove">Remove photo</button>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Contact details</legend>
+            <p class="hint">Only the project team can see your contact details. They never appear on public pages.</p>
+
+            <div class="field" data-field="contactName">
+              <label for="contactName">Name</label>
+              <input type="text" id="contactName" name="contactName" maxlength="100" autocomplete="name">
+            </div>
+            <div class="field-row">
+              <div class="field" data-field="contactPhone">
+                <label for="contactPhone">Phone number</label>
+                <input type="tel" id="contactPhone" name="contactPhone" maxlength="20" autocomplete="tel" placeholder="012-345 6789">
+              </div>
+              <div class="field" data-field="contactEmail">
+                <label for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" name="contactEmail" maxlength="120" autocomplete="email">
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-amber" id="submit-btn">Submit feedback</button>
+            <a class="btn btn-secondary" href="index.html">Cancel</a>
+          </div>
+        </form>
+
+        <aside class="panel" aria-labelledby="next-title">
+          <h2 id="next-title">What happens next</h2>
+          <ol class="next-steps">
+            <li><strong>Submitted</strong><br>You get a reference number straight away.</li>
+            <li><strong>Under Review</strong><br>The communication officer checks your details and photo.</li>
+            <li><strong>Assigned</strong><br>A site supervisor is given the job of fixing it.</li>
+            <li><strong>Resolved</strong><br>The officer confirms the fix and replies to you.</li>
+          </ol>
+          <p>Reported something before? <a href="track.html">Track your feedback</a></p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pages/feedback.js"></script>
+</body>
+</html>

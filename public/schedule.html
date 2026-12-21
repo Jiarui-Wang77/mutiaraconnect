@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Construction schedule | MutiaraConnect</title>
+  <meta name="description" content="Planned construction work by zone, with the type of work and working hours.">
+  <meta name="theme-color" content="#14305a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="schedule">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Shared header and navigation are rendered by js/app.js (one template for every page) -->
+  <header id="site-header"></header>
+
+  <main id="main" class="page" tabindex="-1">
+    <noscript><div class="wrap"><p class="note note-amber">MutiaraConnect needs JavaScript turned on to load closures, schedules and feedback.</p></div></noscript>
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Construction schedule</h1>
+        <p>Planned work in each zone for the next seven days, with the type of work and the working hours.</p>
+      </div>
+
+      <div class="form-layout">
+        <div>
+          <form class="filters" id="filters" aria-label="Filter the schedule">
+            <div class="field">
+              <label for="f-zone">Work zone</label>
+              <select id="f-zone" name="zone"><option value="">All zones</option></select>
+            </div>
+            <div class="field">
+              <label for="f-day">Day</label>
+              <select id="f-day" name="day"><option value="">Next 7 days</option></select>
+            </div>
+          </form>
+          <div id="schedule" aria-live="polite"><p class="loading">Loading the schedule&hellip;</p></div>
+        </div>
+
+        <aside class="panel sticky" aria-labelledby="check-title">
+          <h2 id="check-title">Was work scheduled at a certain time?</h2>
+          <p class="muted">Heard drilling or piling late at night? Check whether work was planned at that time.</p>
+          <form id="checker" novalidate>
+            <div class="field">
+              <label for="c-zone">Work zone</label>
+              <select id="c-zone" name="zone"></select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="c-date">Date</label>
+                <input type="date" id="c-date" name="date">
+              </div>
+              <div class="field">
+                <label for="c-time">Time</label>
+                <input type="time" id="c-time" name="time">
+              </div>
+            </div>
+            <div class="field"><button type="submit" class="btn">Check the schedule</button></div>
+          </form>
+          <div id="checker-result" class="checker-result" aria-live="polite"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pages/schedule.js"></script>
+</body>
+</html>
